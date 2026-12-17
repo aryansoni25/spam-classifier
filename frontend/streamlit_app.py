@@ -1,5 +1,6 @@
 import streamlit as st
 import requests
+import os
 
 # Page configuration
 st.set_page_config(
@@ -8,7 +9,10 @@ st.set_page_config(
     layout="centered"
 )
 
-API_URL = "http://localhost:8000/predict"
+API_URL = os.getenv(
+    "API_URL",
+    "http://localhost:8000/predict"
+)
 
 # Custom CSS
 st.markdown("""
